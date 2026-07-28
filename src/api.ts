@@ -2,7 +2,7 @@ import type { AxiosInstance } from "axios";
 import type { RbacPermission, RbacRole, RbacUser, UserPermissionItem } from "./types";
 
 export interface RbacApi {
-  listPermissions(params?: Record<string, unknown>): Promise<RbacPermission[]>;
+  listPermissions(params?: Record<string, unknown>): Promise<{ data: RbacPermission[] }>;
   getPermission(id: number): Promise<RbacPermission>;
   createPermission(data: Partial<RbacPermission>): Promise<RbacPermission>;
   updatePermission(id: number, data: Partial<RbacPermission>): Promise<RbacPermission>;
@@ -13,9 +13,9 @@ export interface RbacApi {
   updateUser(id: number, data: Record<string, unknown>): Promise<void>;
   deleteUser(id: number): Promise<void>;
   updateUserStatus(id: number, status: number): Promise<void>;
-  listUserOverrides(id: number): Promise<UserPermissionItem[]>;
+  listUserOverrides(id: number): Promise<{ data: UserPermissionItem[] }>;
   syncUserOverrides(id: number, permissionIds: number[]): Promise<void>;
-  listRoles(params?: Record<string, unknown>): Promise<RbacRole[]>;
+  listRoles(params?: Record<string, unknown>): Promise<{ data: RbacRole[] }>;
   getRole(id: number): Promise<RbacRole>;
   createRole(data: Record<string, unknown>): Promise<RbacRole>;
   updateRole(id: number, data: Record<string, unknown>): Promise<void>;
@@ -33,7 +33,7 @@ function unwrap<T>(r: { data?: { data?: T } }): T {
 export function createRbacApi(api: AxiosInstance, prefix = "/v1/admin"): RbacApi {
   return {
     listPermissions: (params) =>
-      api.get(`${prefix}/permissions`, { params }).then(unwrap<RbacPermission[]>),
+      api.get(`${prefix}/permissions`, { params }).then((r) => r.data as { data: RbacPermission[] }),
     getPermission: (id) =>
       api.get(`${prefix}/permissions/${id}`).then(unwrap<RbacPermission>),
     createPermission: (data) =>
@@ -55,11 +55,11 @@ export function createRbacApi(api: AxiosInstance, prefix = "/v1/admin"): RbacApi
     updateUserStatus: (id, status) =>
       api.patch(`${prefix}/users/${id}/status`, { status }).then(unwrap<void>),
     listUserOverrides: (id) =>
-      api.get(`${prefix}/users/${id}/permissions`).then(unwrap<UserPermissionItem[]>),
+      api.get(`${prefix}/users/${id}/permissions`).then((r) => r.data as { data: UserPermissionItem[] }),
     syncUserOverrides: (id, permissionIds) =>
       api.put(`${prefix}/users/${id}/permissions`, { permission_ids: permissionIds }).then(unwrap<void>),
     listRoles: (params) =>
-      api.get(`${prefix}/roles`, { params }).then(unwrap<RbacRole[]>),
+      api.get(`${prefix}/roles`, { params }).then((r) => r.data as { data: RbacRole[] }),
     getRole: (id) =>
       api.get(`${prefix}/roles/${id}`).then(unwrap<RbacRole>),
     createRole: (data) =>
