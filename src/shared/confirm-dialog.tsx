@@ -3,8 +3,8 @@
 import { X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "../ui/button.js";
-import { cn } from "../utils/cn.js";
+import { Button } from "../ui/button";
+import { cn } from "../utils/cn";
 
 type ConfirmDialogProps = {
   open: boolean;

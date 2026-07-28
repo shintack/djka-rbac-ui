@@ -6,13 +6,13 @@ import {
   Search, Users, ChevronLeft, ChevronRight,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { type RbacRole, type RbacPermission, type RbacUser } from "../types.js";
-import type { RbacApi } from "../api/rbac.js";
-import { Button } from '../ui/button.js';
-import { Badge } from '../ui/badge.js';
-import { ContentCard } from '../shared/content-card.js';
-import { ConfirmDialog } from '../shared/confirm-dialog.js';
-import { ConfirmDeleteButton } from '../shared/confirm-delete-button.js';
+import { type RbacRole, type RbacPermission, type RbacUser } from "../types";
+import type { RbacApi } from "../api";
+import { Button } from '../ui/button';
+import { Badge } from '../ui/badge';
+import { ContentCard } from '../shared/content-card';
+import { ConfirmDialog } from '../shared/confirm-dialog';
+import { ConfirmDeleteButton } from '../shared/confirm-delete-button';
 
 const CARD_COLORS = [
   'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400',

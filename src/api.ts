@@ -1,5 +1,5 @@
 import type { AxiosInstance } from "axios";
-import type { RbacPermission, RbacRole, RbacUser, UserPermissionItem } from "../types.js";
+import type { RbacPermission, RbacRole, RbacUser, UserPermissionItem } from "./types";
 
 export interface RbacApi {
   listPermissions(params?: Record<string, unknown>): Promise<RbacPermission[]>;

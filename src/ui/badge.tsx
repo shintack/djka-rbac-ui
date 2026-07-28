@@ -1,7 +1,7 @@
 import { Slot } from "radix-ui";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
-import { cn } from "../utils/cn.js";
+import { cn } from "../utils/cn";
 
 export type BadgeColor = "neutral" | "primary" | "info" | "success" | "warning" | "orange" | "danger" | "purple";
 export type BadgeVariant = "soft" | "solid" | "outline";

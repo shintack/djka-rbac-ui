@@ -6,14 +6,14 @@ import {
   Eye, EyeOff, ChevronDown, ChevronRight,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { type RbacPermission } from "../types.js";
-import type { RbacApi } from "../api/rbac.js";
-import { Button } from '../ui/button.js';
-import { Input } from '../ui/input.js';
-import { Badge } from '../ui/badge.js';
-import { ContentCard } from '../shared/content-card.js';
-import { ConfirmDialog } from '../shared/confirm-dialog.js';
-import { ConfirmDeleteButton } from '../shared/confirm-delete-button.js';
+import { type RbacPermission } from "../types";
+import type { RbacApi } from "../api";
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Badge } from '../ui/badge';
+import { ContentCard } from '../shared/content-card';
+import { ConfirmDialog } from '../shared/confirm-dialog';
+import { ConfirmDeleteButton } from '../shared/confirm-delete-button';
 
 const modalOverlay = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4';
 const modalBox = 'bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto';
