@@ -35,5 +35,5 @@
   },
   "files": ["src", "README.md"],
   "publishConfig": { "access": "public" },
-  "repository": { "type": "git", "url": "" }
+  "repository": { "type": "git", "url": "git+https://github.com/shintack/djka-rbac-ui.git" }
 }

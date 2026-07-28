@@ -62,7 +62,7 @@ export function PermissionManagementView({
       ? permissions.filter((p) =>
           p.name.toLowerCase().includes(search.toLowerCase()) ||
           p.label.toLowerCase().includes(search.toLowerCase()) ||
-          p.group.toLowerCase().includes(search.toLowerCase()),
+          (p.group ?? '').toLowerCase().includes(search.toLowerCase()),
         )
       : permissions;
     filtered.forEach((p) => {
@@ -80,7 +80,7 @@ export function PermissionManagementView({
 
   const openEdit = (p: RbacPermission) => {
     setEditPerm(p);
-    setForm({ name: p.name, label: p.label, group: p.group, description: p.description ?? '' });
+    setForm({ name: p.name, label: p.label, group: p.group ?? '', description: p.description ?? '' });
     setFormOpen(true);
   };
 
