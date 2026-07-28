@@ -6,10 +6,10 @@ import {
   Users, Shield, UserCheck, UserX, Info,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import type { RbacApi } from "../api/rbac";
-import type { RbacPermission, UserPermissionItem } from "../types";
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
+import type { RbacApi } from "../api/rbac.js";
+import type { RbacPermission, UserPermissionItem } from "../types.js";
+import { Button } from '../ui/button.js';
+import { Badge } from '../ui/badge.js';
 
 const modalOverlay = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4';
 

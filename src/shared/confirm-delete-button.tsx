@@ -1,8 +1,8 @@
 "use client";
 
 import { Trash2 } from "lucide-react";
-import { Button } from "../ui/button";
-import { cn } from "../utils/cn";
+import { Button } from "../ui/button.js";
+import { cn } from "../utils/cn.js";
 
 type ConfirmDeleteButtonProps = {
   onClick: () => void;

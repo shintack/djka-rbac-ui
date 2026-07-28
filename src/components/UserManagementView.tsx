@@ -6,14 +6,14 @@ import {
   Loader2, Eye, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Users,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { type RbacUser } from "../types";
-import type { RbacApi } from "../api/rbac";
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
-import { Input } from '../ui/input';
-import { ContentCard } from '../shared/content-card';
-import { ConfirmDialog } from '../shared/confirm-dialog';
-import { ConfirmDeleteButton } from '../shared/confirm-delete-button';
+import { type RbacUser } from "../types.js";
+import type { RbacApi } from "../api/rbac.js";
+import { Button } from '../ui/button.js';
+import { Badge } from '../ui/badge.js';
+import { Input } from '../ui/input.js';
+import { ContentCard } from '../shared/content-card.js';
+import { ConfirmDialog } from '../shared/confirm-dialog.js';
+import { ConfirmDeleteButton } from '../shared/confirm-delete-button.js';
 
 const STATUS: Record<number, { label: string; variant: 'success' | 'warning' | 'danger' }> = {
   0: { label: 'Nonaktif', variant: 'danger' },

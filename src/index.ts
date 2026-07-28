@@ -1,4 +1,4 @@
-export { UserManagementView, RoleManagementView, PermissionManagementView, UserPermissionOverridesView } from "./components";
-export { createRbacApi } from "./api/rbac";
-export type { RbacApi } from "./api/rbac";
-export type { RbacPermission, RbacRole, RbacUser, UserPermissionItem } from "./types";
+export { UserManagementView, RoleManagementView, PermissionManagementView, UserPermissionOverridesView } from "./components/index.js";
+export { createRbacApi } from "./api/rbac.js";
+export type { RbacApi } from "./api/rbac.js";
+export type { RbacPermission, RbacRole, RbacUser, UserPermissionItem } from "./types.js";
